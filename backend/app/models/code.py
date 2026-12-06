@@ -31,8 +31,8 @@ class File(Base, UUIDPrimaryKey, TimestampMixin):
     blob_sha: Mapped[str] = mapped_column(String(64), nullable=False)
     loc: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
-    repository: Mapped["Repository"] = relationship(back_populates="files")
-    symbols: Mapped[list["Symbol"]] = relationship(
+    repository: Mapped[Repository] = relationship(back_populates="files")
+    symbols: Mapped[list[Symbol]] = relationship(
         back_populates="file", cascade="all, delete-orphan"
     )
 
@@ -64,8 +64,8 @@ class Symbol(Base, UUIDPrimaryKey, TimestampMixin):
     start_line: Mapped[int] = mapped_column(Integer, nullable=False)
     end_line: Mapped[int] = mapped_column(Integer, nullable=False)
 
-    file: Mapped["File"] = relationship(back_populates="symbols")
-    repository: Mapped["Repository"] = relationship(back_populates="symbols")
+    file: Mapped[File] = relationship(back_populates="symbols")
+    repository: Mapped[Repository] = relationship(back_populates="symbols")
 
 
 class SymbolEdge(Base, UUIDPrimaryKey):
@@ -93,7 +93,7 @@ class SymbolEdge(Base, UUIDPrimaryKey):
     )
     edge_type: Mapped[str] = mapped_column(String(32), nullable=False)
 
-    repository: Mapped["Repository"] = relationship(back_populates="edges")
+    repository: Mapped[Repository] = relationship(back_populates="edges")
 
 
 class Chunk(Base, UUIDPrimaryKey, TimestampMixin):
@@ -123,4 +123,4 @@ class Chunk(Base, UUIDPrimaryKey, TimestampMixin):
     token_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     embedding: Mapped[list[float]] = mapped_column(Vector(settings.embedding_dim), nullable=False)
 
-    repository: Mapped["Repository"] = relationship(back_populates="chunks")
+    repository: Mapped[Repository] = relationship(back_populates="chunks")

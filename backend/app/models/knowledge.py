@@ -46,7 +46,7 @@ class Memory(Base, UUIDPrimaryKey, TimestampMixin):
 
     embedding: Mapped[list[float]] = mapped_column(Vector(settings.embedding_dim), nullable=False)
 
-    repository: Mapped["Repository"] = relationship(back_populates="memories")
+    repository: Mapped[Repository] = relationship(back_populates="memories")
 
 
 class QueryLog(Base, UUIDPrimaryKey, TimestampMixin):

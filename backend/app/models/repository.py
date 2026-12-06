@@ -43,19 +43,19 @@ class Repository(Base, UUIDPrimaryKey, TimestampMixin):
     symbol_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     chunk_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
-    owner: Mapped["User"] = relationship(back_populates="repositories")
-    files: Mapped[list["File"]] = relationship(
+    owner: Mapped[User] = relationship(back_populates="repositories")
+    files: Mapped[list[File]] = relationship(
         back_populates="repository", cascade="all, delete-orphan"
     )
-    symbols: Mapped[list["Symbol"]] = relationship(
+    symbols: Mapped[list[Symbol]] = relationship(
         back_populates="repository", cascade="all, delete-orphan"
     )
-    edges: Mapped[list["SymbolEdge"]] = relationship(
+    edges: Mapped[list[SymbolEdge]] = relationship(
         back_populates="repository", cascade="all, delete-orphan"
     )
-    chunks: Mapped[list["Chunk"]] = relationship(
+    chunks: Mapped[list[Chunk]] = relationship(
         back_populates="repository", cascade="all, delete-orphan"
     )
-    memories: Mapped[list["Memory"]] = relationship(
+    memories: Mapped[list[Memory]] = relationship(
         back_populates="repository", cascade="all, delete-orphan"
     )

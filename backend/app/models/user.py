@@ -20,7 +20,7 @@ class User(Base, UUIDPrimaryKey, TimestampMixin):
     display_name: Mapped[str | None] = mapped_column(String(120), nullable=True)
     is_active: Mapped[bool] = mapped_column(default=True, nullable=False)
 
-    repositories: Mapped[list["Repository"]] = relationship(
+    repositories: Mapped[list[Repository]] = relationship(
         back_populates="owner",
         cascade="all, delete-orphan",
     )
