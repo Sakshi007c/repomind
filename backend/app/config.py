@@ -45,7 +45,10 @@ class Settings(BaseSettings):
     # --- LLM ---
     llm_provider: str = "local"  # local | anthropic
     anthropic_api_key: str | None = None
-    anthropic_model: str = "claude-sonnet-4-5"
+    # Default to the current Opus; set ANTHROPIC_MODEL=claude-sonnet-5-5 or
+    # claude-haiku-5-5 for cheaper, faster grounded answers.
+    anthropic_model: str = "claude-opus-5-5"
+    anthropic_effort: str = "medium"  # low | medium | high | xhigh | max
     llm_max_tokens: int = 1500
 
     # --- Ingestion safety ---
