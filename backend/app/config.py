@@ -1,0 +1,95 @@
+"""Application configuration loaded from environment variables.
+
+A single `settings` instance is imported across the app. Every tunable
+parameter lives here so there are no magic numbers scattered in the code.
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+from pydantic import Field, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=(".env", "../.env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+        case_sensitive=False,
+    )
+
+    # --- App ---
+    app_env: str = "development"
+    debug: bool = True
+    api_title: str = "RepoMind API"
+
+    # --- Datastores ---
+    database_url: str = "postgresql+asyncpg://repomind:repomind@localhost:5432/repomind"
+    redis_url: str = "redis://localhost:6379/0"
+
+    # --- Auth ---
+    jwt_secret: str = "dev-insecure-change-me"
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 60 * 24 * 7
+
+    # --- Embeddings ---
+    embedding_provider: str = "local"  # local | voyage | openai
+    embedding_dim: int = 1024
+    voyage_api_key: str | None = None
+    voyage_model: str = "voyage-code-3"
+    openai_api_key: str | None = None
+    openai_embedding_model: str = "text-embedding-3-large"
+
+    # --- LLM ---
+    llm_provider: str = "local"  # local | anthropic
+    anthropic_api_key: str | None = None
+    anthropic_model: str = "claude-sonnet-4-5"
+    llm_max_tokens: int = 1500
+
+    # --- Ingestion safety ---
+    max_repo_mb: int = 200
+    clone_timeout_seconds: int = 180
+    max_files_per_repo: int = 8000
+    allowed_git_hosts: str = "github.com,gitlab.com,bitbucket.org"
+
+    # --- Usage limits ---
+    free_tier_max_repos: int = 5
+    free_tier_daily_queries: int = 200
+
+    # --- Retrieval tuning ---
+    retrieval_vector_k: int = 24
+    retrieval_lexical_k: int = 24
+    retrieval_final_k: int = 10
+    retrieval_graph_neighbors: int = 4
+    answer_cache_ttl_seconds: int = 300
+
+    # --- CORS ---
+    cors_origins: str = "http://localhost:5173,http://localhost:8080"
+
+    @field_validator("embedding_provider", "llm_provider")
+    @classmethod
+    def _lower(cls, v: str) -> str:
+        return v.lower().strip()
+
+    @property
+    def allowed_git_hosts_list(self) -> list[str]:
+        return [h.strip().lower() for h in self.allowed_git_hosts.split(",") if h.strip()]
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def sync_database_url(self) -> str:
+        """psycopg-free sync URL for Alembic (uses asyncpg via async engine)."""
+        return self.database_url
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+settings = get_settings()
