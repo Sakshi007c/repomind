@@ -118,7 +118,23 @@ Example Claude Desktop config:
 - [x] **M3** — retrieval + grounded Q&A + citation verification
 - [x] **M4** — memory layer + MCP server + symbol browse API
 - [x] **M5** — React dashboard (auth, connect repo, ask with rendered citations, code graph, memories, MCP token)
-- [ ] **M6** — tests, seed demo, deploy, interview pack
+- [x] **M6** — tests (pytest + vitest), seed demo, deploy configs + CI, security pass, docs
+
+## Tests, seed & docs
+
+```bash
+make seed        # idempotent demo: user + indexed public repo + sample memories + MCP token
+make test        # backend pytest (isolated repomind_test DB, pgvector)
+cd frontend && npm test   # vitest: citation/memory rendering, error + format helpers
+```
+
+CI runs backend (ruff + pytest on a pgvector Postgres) and frontend (tsc + vitest +
+build) on every push/PR — see [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
+- **Architecture** — [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- **Security model** — [`SECURITY.md`](SECURITY.md)
+- **Deploy (Railway + Vercel)** — [`DEPLOY.md`](DEPLOY.md)
+- **Interview & resume pack** — [`docs/INTERVIEW.md`](docs/INTERVIEW.md)
 
 ## License
 

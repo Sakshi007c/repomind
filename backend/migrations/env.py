@@ -9,11 +9,10 @@ from alembic import context
 from sqlalchemy.ext.asyncio import async_engine_from_config
 from sqlalchemy.pool import NullPool
 
-from app.config import settings
-from app.db import Base
-
 # Import models so target_metadata is fully populated for autogenerate.
 import app.models  # noqa: F401
+from app.config import settings
+from app.db import Base
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url)
