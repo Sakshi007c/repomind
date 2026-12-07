@@ -117,7 +117,7 @@ Example Claude Desktop config:
 - [x] **M2** — ingestion (clone → tree-sitter → chunk → embed)
 - [x] **M3** — retrieval + grounded Q&A + citation verification
 - [x] **M4** — memory layer + MCP server + symbol browse API
-- [ ] **M5** — auth, usage limits, dashboard
+- [x] **M5** — React dashboard (auth, connect repo, ask with rendered citations, code graph, memories, MCP token)
 - [ ] **M6** — tests, seed demo, deploy, interview pack
 
 ## License
