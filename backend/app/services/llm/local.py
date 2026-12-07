@@ -8,14 +8,20 @@ for natural-language synthesis.
 
 from __future__ import annotations
 
-from app.services.llm.base import LLMResult, RetrievedContext
+from app.services.llm.base import LLMResult, MemoryContext, RetrievedContext
 
 
 class LocalLLM:
     name = "local"
 
-    async def synthesize(self, question: str, contexts: list[RetrievedContext]) -> LLMResult:
-        if not contexts:
+    async def synthesize(
+        self,
+        question: str,
+        contexts: list[RetrievedContext],
+        memories: list[MemoryContext] | None = None,
+    ) -> LLMResult:
+        memories = memories or []
+        if not contexts and not memories:
             return LLMResult(
                 text=(
                     "The indexed code does not appear to contain anything relevant to "
@@ -24,8 +30,22 @@ class LocalLLM:
                 token_usage=0,
             )
 
+        lines: list[str] = []
+        if memories:
+            lines.append("Relevant team memory:")
+            lines.append("")
+            for m in memories:
+                lines.append(f"- {m.title} — [memory:{m.id}]")
+            lines.append("")
+
+        if not contexts:
+            lines.append(
+                "_(Offline mode: no code snippet matched; answer draws on team memory only.)_"
+            )
+            return LLMResult(text="\n".join(lines), token_usage=0)
+
         top = contexts[: min(3, len(contexts))]
-        lines = [
+        lines += [
             "Based on the indexed repository, the most relevant code is:",
             "",
         ]

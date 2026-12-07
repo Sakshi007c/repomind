@@ -70,12 +70,53 @@ All tunables live in `.env` (see `.env.example`). Highlights:
 > (great for demos/CI). Add `VOYAGE_API_KEY` + `ANTHROPIC_API_KEY` and flip the
 > providers for production-grade answers.
 
+## MCP server (tool-agnostic layer)
+
+Any MCP-speaking agent (Claude Desktop, Cursor, …) can read and write RepoMind's
+knowledge, so context survives tool and session switches. A per-repo API token
+(`rmk_…`) authenticates the client **and names the repo** — no repo id is passed.
+
+Mint a token (dashboard or API), then run the server:
+
+```bash
+# stdio (how local agents launch it) — token binds the whole process to one repo
+REPOMIND_API_TOKEN=rmk_xxx python -m app.mcp
+
+# streamable-HTTP (remote agents) — token sent per request as a Bearer header
+python -m app.mcp --http --port 9000    # agent connects to http://host:9000/mcp
+```
+
+Tools exposed: `search_code` (ranked snippets with `[path:Lx-Ly]` citations),
+`explain_symbol`, `related` (code-graph neighbours), `get_memory` (semantic recall),
+`save_memory` (persist a durable note, authored as an agent). All reuse the same
+services the dashboard uses, so there is one source of truth.
+
+Example Claude Desktop config:
+
+```json
+{ "mcpServers": { "repomind": {
+  "command": "python", "args": ["-m", "app.mcp"],
+  "cwd": "/path/to/repomind/backend",
+  "env": { "REPOMIND_API_TOKEN": "rmk_xxx" }
+} } }
+```
+
+## Key HTTP endpoints
+
+| Method & path | Purpose |
+|---|---|
+| `POST /api/repos` · `GET /api/repos/{id}` | create / inspect an indexed repo |
+| `POST /api/repos/{id}/query` | grounded answer + verified citations (+ merged memories) |
+| `GET /api/repos/{id}/symbols?q=` | search symbols; `/{symbol_id}` for source; `/related` for graph |
+| `GET/POST/DELETE /api/repos/{id}/memories` | durable memory CRUD + `/memories/search` |
+| `POST/GET/DELETE /api/repos/{id}/tokens` | mint (plaintext once) / list / revoke MCP tokens |
+
 ## Status
 
 - [x] **M1** — monorepo, infra, schema + pgvector, health
-- [ ] **M2** — ingestion (clone → tree-sitter → chunk → embed)
-- [ ] **M3** — retrieval + grounded Q&A + citation verification
-- [ ] **M4** — memory layer + MCP server
+- [x] **M2** — ingestion (clone → tree-sitter → chunk → embed)
+- [x] **M3** — retrieval + grounded Q&A + citation verification
+- [x] **M4** — memory layer + MCP server + symbol browse API
 - [ ] **M5** — auth, usage limits, dashboard
 - [ ] **M6** — tests, seed demo, deploy, interview pack
 

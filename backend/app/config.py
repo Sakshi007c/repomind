@@ -66,6 +66,7 @@ class Settings(BaseSettings):
     retrieval_lexical_k: int = 24
     retrieval_final_k: int = 10
     retrieval_graph_neighbors: int = 4
+    retrieval_memory_k: int = 3  # top durable memories merged into a grounded answer
     answer_cache_ttl_seconds: int = 300
 
     # --- CORS ---

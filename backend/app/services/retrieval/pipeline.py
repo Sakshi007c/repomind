@@ -20,7 +20,8 @@ from app.logging_config import get_logger
 from app.models import Chunk, File, QueryLog, Repository, SymbolEdge
 from app.services.embeddings import get_embedder
 from app.services.llm import get_llm
-from app.services.llm.base import RetrievedContext
+from app.services.llm.base import MemoryContext, RetrievedContext
+from app.services.memory_service import search_memories
 from app.services.retrieval.verify import verify_citations
 
 log = get_logger("app.retrieval")
@@ -196,14 +197,42 @@ async def _build_contexts(session: AsyncSession, repo: Repository, question: str
     return contexts
 
 
+async def search_contexts(
+    session: AsyncSession, repo: Repository, query: str, limit: int | None = None
+) -> list[RetrievedContext]:
+    """Public retrieval-only search (no LLM synthesis), for MCP `search_code`.
+
+    Returns ranked code snippets the caller can read or synthesize over itself.
+    """
+    contexts = await _build_contexts(session, repo, query)
+    if limit is not None:
+        contexts = contexts[: max(1, limit)]
+    return contexts
+
+
+async def _memory_contexts(
+    session: AsyncSession, repo: Repository, question: str
+) -> list[MemoryContext]:
+    if settings.retrieval_memory_k <= 0:
+        return []
+    hits = await search_memories(session, repo.id, question, limit=settings.retrieval_memory_k)
+    return [
+        MemoryContext(
+            id=str(mem.id), title=mem.title, body=mem.body, anchor=mem.anchor_path
+        )
+        for mem, _score in hits
+    ]
+
+
 async def answer_question(
     session: AsyncSession, repo: Repository, question: str, user_id, source: str = "dashboard"
 ) -> dict:
     t0 = time.perf_counter()
     contexts = await _build_contexts(session, repo, question)
+    memories = await _memory_contexts(session, repo, question)
 
     llm = get_llm()
-    result = await llm.synthesize(question, contexts)
+    result = await llm.synthesize(question, contexts, memories)
 
     repo_paths = {
         p for (p,) in (
@@ -228,8 +257,8 @@ async def answer_question(
         token_usage=result.token_usage, source=source,
     ))
 
-    log.info("query repo=%s ctxs=%d citations=%d verified_ratio=%.2f %dms",
-             repo.name, len(contexts), len(citations), verified_ratio, latency_ms)
+    log.info("query repo=%s ctxs=%d mem=%d citations=%d verified_ratio=%.2f %dms",
+             repo.name, len(contexts), len(memories), len(citations), verified_ratio, latency_ms)
 
     return {
         "question": question,
@@ -241,6 +270,11 @@ async def answer_question(
                 "end_line": c.end_line, "symbol": c.symbol, "score": c.score,
             }
             for c in contexts
+        ],
+        # Memories are a separate, high-trust context class — surfaced distinctly
+        # and deliberately excluded from verified_ratio (not file citations).
+        "memories": [
+            {"id": m.id, "title": m.title, "anchor": m.anchor} for m in memories
         ],
         "verified_ratio": round(verified_ratio, 3),
         "grounded": len(citations) > 0,

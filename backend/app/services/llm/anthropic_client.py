@@ -7,7 +7,7 @@ from anthropic import AsyncAnthropic
 from app.config import settings
 from app.errors import UpstreamError
 from app.logging_config import get_logger
-from app.services.llm.base import LLMResult, RetrievedContext
+from app.services.llm.base import LLMResult, MemoryContext, RetrievedContext
 from app.services.llm.prompt import SYSTEM_PROMPT, build_user_prompt
 
 log = get_logger("app.llm.anthropic")
@@ -21,14 +21,21 @@ class AnthropicLLM:
             raise UpstreamError("ANTHROPIC_API_KEY is not set")
         self._client = AsyncAnthropic(api_key=settings.anthropic_api_key)
 
-    async def synthesize(self, question: str, contexts: list[RetrievedContext]) -> LLMResult:
+    async def synthesize(
+        self,
+        question: str,
+        contexts: list[RetrievedContext],
+        memories: list[MemoryContext] | None = None,
+    ) -> LLMResult:
         try:
             resp = await self._client.messages.create(
                 model=settings.anthropic_model,
                 max_tokens=settings.llm_max_tokens,
                 system=SYSTEM_PROMPT,
                 output_config={"effort": settings.anthropic_effort},
-                messages=[{"role": "user", "content": build_user_prompt(question, contexts)}],
+                messages=[
+                    {"role": "user", "content": build_user_prompt(question, contexts, memories)}
+                ],
             )
         except Exception as exc:  # pragma: no cover - network dependent
             log.warning("anthropic synthesis failed: %s", exc)

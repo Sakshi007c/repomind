@@ -29,11 +29,20 @@ class ContextOut(BaseModel):
     score: float
 
 
+class MemoryRefOut(BaseModel):
+    """A durable memory that informed an answer (not a verifiable file citation)."""
+
+    id: str
+    title: str
+    anchor: str | None = None
+
+
 class AnswerOut(BaseModel):
     question: str
     answer: str
     citations: list[CitationOut]
     contexts: list[ContextOut]
+    memories: list[MemoryRefOut] = []
     verified_ratio: float
     grounded: bool
     latency_ms: int
