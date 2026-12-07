@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -76,6 +76,33 @@ class Settings(BaseSettings):
     @classmethod
     def _lower(cls, v: str) -> str:
         return v.lower().strip()
+
+    @property
+    def is_production(self) -> bool:
+        return self.app_env.lower().strip() in ("production", "prod")
+
+    @model_validator(mode="after")
+    def _harden_production(self) -> Settings:
+        """Fail fast on insecure config in production rather than booting weak.
+
+        A forgeable JWT secret or a wildcard CORS origin are silent, total
+        auth bypasses; catching them at startup is cheaper than at incident.
+        """
+        if not self.is_production:
+            return self
+        if self.jwt_secret in ("dev-insecure-change-me", "") or len(self.jwt_secret) < 32:
+            raise ValueError(
+                "JWT_SECRET must be set to a strong value (>=32 chars) in production. "
+                "Generate one with `openssl rand -hex 32`."
+            )
+        if "*" in self.cors_origins_list:
+            raise ValueError(
+                "CORS_ORIGINS must not be '*' in production (credentials are allowed). "
+                "List explicit frontend origins instead."
+            )
+        if self.debug:
+            raise ValueError("DEBUG must be false in production.")
+        return self
 
     @property
     def allowed_git_hosts_list(self) -> list[str]:
