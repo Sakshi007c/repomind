@@ -1,4 +1,7 @@
+import { Link } from "react-router-dom";
 import { GitBranch, ShieldCheck, Boxes, Plug } from "lucide-react";
+
+const apiDocsUrl = `${import.meta.env.VITE_API_URL ?? ""}/docs`;
 
 const features = [
   {
@@ -27,15 +30,15 @@ export default function Landing() {
           <span>RepoMind</span>
         </div>
         <nav className="flex items-center gap-6 text-sm text-slate-400">
-          <a href="/docs" className="hover:text-slate-200">
+          <a href={apiDocsUrl} target="_blank" rel="noreferrer" className="hover:text-slate-200">
             API
           </a>
-          <a
-            href="/app"
+          <Link
+            to="/app"
             className="rounded-lg bg-brand-500 px-4 py-2 font-medium text-white hover:bg-brand-600"
           >
             Open app
-          </a>
+          </Link>
         </nav>
       </header>
 
@@ -53,14 +56,16 @@ export default function Landing() {
             codebase every time you switch tools.
           </p>
           <div className="mt-8 flex justify-center gap-3">
-            <a
-              href="/app"
+            <Link
+              to="/app"
               className="rounded-lg bg-brand-500 px-5 py-3 font-medium text-white hover:bg-brand-600"
             >
               Index a repo
-            </a>
+            </Link>
             <a
-              href="/docs"
+              href={apiDocsUrl}
+              target="_blank"
+              rel="noreferrer"
               className="rounded-lg border border-ink-600 px-5 py-3 font-medium text-slate-200 hover:bg-ink-800"
             >
               View API
