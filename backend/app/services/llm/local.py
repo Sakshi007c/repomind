@@ -69,6 +69,6 @@ class LocalLLM:
             ]
         lines += [
             "",
-            "_(Offline mode: extractive answer. Set LLM_PROVIDER=anthropic for natural-language synthesis.)_",
+            "_(Offline mode: extractive answer. Set LLM_PROVIDER=anthropic or openai for natural-language synthesis.)_",
         ]
         return LLMResult(text="\n".join(lines), token_usage=0)

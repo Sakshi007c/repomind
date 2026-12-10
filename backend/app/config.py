@@ -43,12 +43,15 @@ class Settings(BaseSettings):
     openai_embedding_model: str = "text-embedding-3-large"
 
     # --- LLM ---
-    llm_provider: str = "local"  # local | anthropic
+    llm_provider: str = "local"  # local | anthropic | openai
     anthropic_api_key: str | None = None
     # Default to the current Opus; set ANTHROPIC_MODEL=claude-sonnet-5-5 or
     # claude-haiku-5-5 for cheaper, faster grounded answers.
     anthropic_model: str = "claude-opus-5-5"
     anthropic_effort: str = "medium"  # low | medium | high | xhigh | max
+    # OpenAI chat model (reuses OPENAI_API_KEY, shared with the embedder).
+    # Override with OPENAI_LLM_MODEL, e.g. gpt-4o, gpt-4.1, o4-mini.
+    openai_llm_model: str = "gpt-4o-mini"
     llm_max_tokens: int = 1500
 
     # --- Ingestion safety ---
