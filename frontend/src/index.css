@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
@@ -13,9 +13,47 @@ body,
 }
 
 body {
-  @apply bg-ink-950 text-slate-200 antialiased;
+  @apply bg-paper font-sans text-ink antialiased;
+  caret-color: theme("colors.pine.DEFAULT");
+  font-size: 15px;
+  line-height: 1.55;
+  scrollbar-color: theme("colors.line.strong") theme("colors.paper.sunk");
 }
 
 ::selection {
-  @apply bg-brand-500/40;
+  background: theme("colors.pine.tint");
+  color: theme("colors.ink.DEFAULT");
+}
+
+:focus-visible {
+  outline: 2px solid theme("colors.pine.DEFAULT");
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+@layer utilities {
+  /* Archivo's width axis: the pad's printed-header lettering. */
+  .condensed {
+    font-stretch: 72%;
+  }
+  .semi-condensed {
+    font-stretch: 86%;
+  }
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+  /* 5 mm computation-pad grid, drawn as an SVG tile. */
+  .pad-grid {
+    background-color: theme("colors.paper.DEFAULT");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M20 0H0V20' fill='none' stroke='%23cddbc6' stroke-width='1'/%3E%3C/svg%3E");
+  }
 }

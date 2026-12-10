@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from "react";
-import { KeyRound, Plug, Trash2, TriangleAlert } from "lucide-react";
+import { KeyRound, Trash2, TriangleAlert } from "lucide-react";
 import { useRepoContext } from "@/pages/RepoLayout";
 import { useCreateToken, useRevokeToken, useTokens } from "@/lib/hooks";
 import { apiErrorMessage } from "@/lib/api";
 import { useToast } from "@/components/toast";
-import { Badge, Button, Card, EmptyState, Input, Label, Loading } from "@/components/ui";
-import { CopyButton } from "@/components/common";
+import { Button, EmptyState, Input, Label, Loading } from "@/components/ui";
+import { CopyButton, MonoTag } from "@/components/common";
 import { relativeTime } from "@/lib/format";
+
+const TOOLS = ["search_code", "explain_symbol", "related", "get_memory", "save_memory"];
 
 export default function Mcp() {
   const { repo } = useRepoContext();
@@ -23,7 +25,7 @@ export default function Mcp() {
     try {
       const created = await create.mutateAsync(name.trim() || "mcp");
       setPlaintext(created.token);
-      toast.success("Token created — copy it now");
+      toast.success("Token created. Copy it now.");
     } catch (err) {
       toast.error(apiErrorMessage(err, "Could not create token"));
     }
@@ -42,123 +44,127 @@ export default function Mcp() {
 }`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
-      <div className="space-y-5">
-        <Card className="p-5">
-          <h3 className="flex items-center gap-2 font-semibold text-white">
-            <Plug className="h-4 w-4 text-brand-400" /> Connect an agent over MCP
-          </h3>
-          <p className="mt-2 text-sm text-slate-400">
-            A per-repo token authenticates any MCP client <em>and names this repository</em>, so
-            tools need no repo id. Agents get <code className="text-accent-400">search_code</code>,{" "}
-            <code className="text-accent-400">explain_symbol</code>,{" "}
-            <code className="text-accent-400">related</code>,{" "}
-            <code className="text-accent-400">get_memory</code> and{" "}
-            <code className="text-accent-400">save_memory</code> — so knowledge survives tool and
-            session switches.
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="min-w-0 space-y-8">
+        <section aria-labelledby="mcp-intro">
+          <h2 id="mcp-intro" className="semi-condensed text-base font-bold text-ink">
+            Connect an agent over MCP
+          </h2>
+          <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-ink-soft">
+            A token belongs to this repository, so agents never pass a repo id. Any MCP client that
+            holds it can call these tools, and memories it saves show up here for the team.
           </p>
-        </Card>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {TOOLS.map((t) => (
+              <MonoTag key={t}>{t}</MonoTag>
+            ))}
+          </div>
+        </section>
 
         {plaintext && (
-          <Card className="border-accent-500/40 bg-accent-500/5 p-5">
-            <div className="flex items-center gap-2 text-sm font-medium text-accent-300">
-              <TriangleAlert className="h-4 w-4" />
-              Copy this token now — it is shown only once.
-            </div>
-            <div className="mt-3 flex items-center gap-2">
-              <code className="flex-1 overflow-x-auto rounded-lg border border-ink-700 bg-ink-950 px-3 py-2 font-mono text-xs text-accent-300">
+          <section
+            role="status"
+            className="rounded border-[1.5px] border-margin bg-paper-raised p-4"
+          >
+            <p className="flex items-center gap-2 text-sm font-semibold text-margin-ink">
+              <TriangleAlert className="h-4 w-4" aria-hidden />
+              Copy this token now. It is shown only once.
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <code className="min-w-0 flex-1 overflow-x-auto rounded border border-line bg-paper-sunk px-3 py-2 font-mono text-[13px] text-ink">
                 {plaintext}
               </code>
-              <CopyButton value={plaintext} label="Copy" />
+              <CopyButton value={plaintext} label="Copy token" />
             </div>
-          </Card>
+          </section>
         )}
 
-        <div>
-          <h3 className="mb-2 flex items-center justify-between text-sm font-semibold text-slate-300">
-            <span>Claude Desktop config</span>
+        <section aria-labelledby="config-title">
+          <div className="mb-2 flex items-center justify-between gap-3 border-b border-line pb-2">
+            <h2 id="config-title" className="semi-condensed text-base font-bold text-ink">
+              Claude Desktop config
+            </h2>
             <CopyButton value={desktopConfig} label="Copy config" />
-          </h3>
-          <pre className="overflow-x-auto rounded-lg border border-ink-700 bg-ink-950 p-3 font-mono text-xs text-slate-300">
+          </div>
+          <pre className="overflow-x-auto rounded border border-line bg-paper-sunk p-3 font-mono text-[13px] leading-relaxed text-ink">
             {desktopConfig}
           </pre>
-          <p className="mt-2 text-xs text-slate-500">
-            Remote agents instead point at the streamable-HTTP endpoint{" "}
-            <code className="text-accent-400">/mcp</code> with{" "}
-            <code className="text-accent-400">Authorization: Bearer {sampleToken}</code>.
+          <p className="mt-2 text-sm text-ink-muted">
+            Remote agents use the streamable-HTTP endpoint{" "}
+            <code className="font-mono text-[13px] text-ink">/mcp</code> with{" "}
+            <code className="break-all font-mono text-[13px] text-ink">Authorization: Bearer {sampleToken}</code>.
           </p>
-        </div>
+        </section>
 
-        <div>
-          <h3 className="mb-2 text-sm font-semibold text-slate-300">Active tokens</h3>
-          {tokens.isLoading && <Loading label="Loading tokens…" />}
+        <section aria-labelledby="tokens-title">
+          <h2 id="tokens-title" className="semi-condensed mb-3 border-b border-line pb-2 text-base font-bold text-ink">
+            Active tokens
+          </h2>
+          {tokens.isLoading && <Loading label="Loading tokens…" rows={2} />}
           {tokens.data && tokens.data.length === 0 && (
             <EmptyState
               icon={KeyRound}
               title="No tokens yet"
-              body="Create one to connect an agent."
+              body="Create one with the form on this page, paste it into your agent's config, and revoke it here whenever you like."
             />
           )}
-          <div className="space-y-2">
-            {tokens.data?.map((t) => (
-              <Card key={t.id} className="flex items-center justify-between gap-3 p-3">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate text-sm text-slate-200">{t.name}</span>
-                    <Badge tone="slate" className="font-mono">
-                      {t.token_prefix}…
-                    </Badge>
+          {tokens.data && tokens.data.length > 0 && (
+            <ul className="divide-y divide-line rounded border border-line bg-paper-raised">
+              {tokens.data.map((t) => (
+                <li key={t.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="truncate font-semibold text-ink">{t.name}</span>
+                      <MonoTag>{t.token_prefix}…</MonoTag>
+                    </div>
+                    <p className="mt-0.5 text-sm text-ink-muted">
+                      created {relativeTime(t.created_at)} ·{" "}
+                      {t.last_used_at ? `last used ${relativeTime(t.last_used_at)}` : "never used"}
+                    </p>
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    created {relativeTime(t.created_at)} ·{" "}
-                    {t.last_used_at ? `last used ${relativeTime(t.last_used_at)}` : "never used"}
-                  </p>
-                </div>
-                <Button
-                  variant="danger"
-                  size="sm"
-                  loading={revoke.isPending && revoke.variables === t.id}
-                  onClick={async () => {
-                    if (!confirm(`Revoke token "${t.name}"?`)) return;
-                    try {
-                      await revoke.mutateAsync(t.id);
-                      toast.success("Token revoked");
-                    } catch (err) {
-                      toast.error(apiErrorMessage(err));
-                    }
-                  }}
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
-              </Card>
-            ))}
-          </div>
-        </div>
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    loading={revoke.isPending && revoke.variables === t.id}
+                    onClick={async () => {
+                      if (!confirm(`Revoke token "${t.name}"? Agents using it lose access immediately.`)) return;
+                      try {
+                        await revoke.mutateAsync(t.id);
+                        toast.success("Token revoked");
+                      } catch (err) {
+                        toast.error(apiErrorMessage(err));
+                      }
+                    }}
+                  >
+                    {!(revoke.isPending && revoke.variables === t.id) && <Trash2 className="h-4 w-4" />}
+                    Revoke
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
 
-      <aside>
-        <Card className="p-4">
-          <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-200">
-            <KeyRound className="h-4 w-4" /> New token
-          </h3>
-          <form onSubmit={onCreate} className="space-y-3">
+      <aside aria-labelledby="new-token-title">
+        <div className="rounded border border-line bg-paper-raised p-5 lg:sticky lg:top-6">
+          <h2 id="new-token-title" className="semi-condensed text-base font-bold text-ink">
+            New token
+          </h2>
+          <form onSubmit={onCreate} className="mt-4 space-y-3.5">
             <div>
               <Label htmlFor="t-name">Label</Label>
-              <Input
-                id="t-name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="claude-desktop"
-              />
+              <Input id="t-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="claude-desktop" />
             </div>
             <Button type="submit" className="w-full" loading={create.isPending}>
               Create token
             </Button>
           </form>
-          <p className="mt-3 text-xs text-slate-500">
-            The plaintext is shown once at creation. Store it in your agent's config; revoke any time.
+          <p className="mt-3 text-sm text-ink-muted">
+            The full token is shown once, when it's created. Name it after the agent or machine that
+            will use it.
           </p>
-        </Card>
+        </div>
       </aside>
     </div>
   );

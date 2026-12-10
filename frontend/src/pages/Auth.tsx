@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { GitBranch } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { apiErrorMessage } from "@/lib/api";
-import { Button, Card, Input, Label } from "@/components/ui";
+import { Button, Input, Label, Notice } from "@/components/ui";
+import { PadHeader, headerItem } from "@/components/PadHeader";
 
 export default function Auth() {
   const { isAuthed, login, register } = useAuth();
@@ -35,28 +35,29 @@ export default function Auth() {
     }
   }
 
-  return (
-    <div className="flex min-h-full flex-col">
-      <header className="mx-auto w-full max-w-6xl px-6 py-6">
-        <Link to="/" className="flex items-center gap-2 font-semibold tracking-tight">
-          <GitBranch className="h-5 w-5 text-brand-400" />
-          <span>RepoMind</span>
-        </Link>
-      </header>
+  const isLogin = mode === "login";
 
-      <div className="flex flex-1 items-center justify-center px-6 py-10">
-        <Card className="w-full max-w-md p-8">
-          <h1 className="text-xl font-semibold text-white">
-            {mode === "login" ? "Welcome back" : "Create your account"}
+  return (
+    <div className="pad-grid flex min-h-full flex-col">
+      <PadHeader home="/">
+        <Link to="/" className={headerItem()}>
+          Back to site
+        </Link>
+      </PadHeader>
+
+      <main className="flex flex-1 items-start justify-center px-5 py-14 sm:py-20">
+        <div className="w-full max-w-[26rem] rounded border border-line bg-paper-raised px-7 py-8 shadow-[0_10px_30px_-18px_rgba(27,40,32,0.35)]">
+          <h1 className="condensed text-4xl font-extrabold leading-none text-ink">
+            {isLogin ? "Sign in" : "Create an account"}
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            {mode === "login"
-              ? "Sign in to your grounded code knowledge base."
-              : "Index a repo and give your agents a memory in minutes."}
+          <p className="mt-3 text-sm text-ink-soft">
+            {isLogin
+              ? "Pick up where your team left off."
+              : "Index a repository and give your agents a shared memory."}
           </p>
 
-          <form onSubmit={onSubmit} className="mt-6 space-y-4">
-            {mode === "register" && (
+          <form onSubmit={onSubmit} className="mt-7 space-y-4">
+            {!isLogin && (
               <div>
                 <Label htmlFor="name">Display name (optional)</Label>
                 <Input
@@ -76,7 +77,7 @@ export default function Auth() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="you@company.com"
                 autoComplete="email"
               />
             </div>
@@ -86,39 +87,36 @@ export default function Auth() {
                 id="password"
                 type="password"
                 required
-                minLength={mode === "register" ? 8 : undefined}
+                minLength={isLogin ? undefined : 8}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder={mode === "register" ? "At least 8 characters" : "••••••••"}
-                autoComplete={mode === "login" ? "current-password" : "new-password"}
+                placeholder={isLogin ? "Your password" : "At least 8 characters"}
+                autoComplete={isLogin ? "current-password" : "new-password"}
               />
             </div>
 
-            {error && (
-              <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">
-                {error}
-              </p>
-            )}
+            {error && <Notice tone="error">{error}</Notice>}
 
             <Button type="submit" className="w-full" loading={busy}>
-              {mode === "login" ? "Sign in" : "Create account"}
+              {isLogin ? "Sign in" : "Create account"}
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-400">
-            {mode === "login" ? "New to RepoMind?" : "Already have an account?"}{" "}
+          <p className="mt-6 border-t border-line pt-5 text-sm text-ink-soft">
+            {isLogin ? "New to RepoMind?" : "Already have an account?"}{" "}
             <button
-              className="font-medium text-brand-400 hover:text-brand-300"
+              type="button"
+              className="font-semibold text-pine underline decoration-pine/40 hover:decoration-pine"
               onClick={() => {
-                setMode(mode === "login" ? "register" : "login");
+                setMode(isLogin ? "register" : "login");
                 setError(null);
               }}
             >
-              {mode === "login" ? "Create one" : "Sign in"}
+              {isLogin ? "Create an account" : "Sign in instead"}
             </button>
           </p>
-        </Card>
-      </div>
+        </div>
+      </main>
     </div>
   );
 }

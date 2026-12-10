@@ -1,20 +1,16 @@
 import { useState, type FormEvent } from "react";
-import { NotebookPen, Plus, Search, Trash2, Bot, User, X } from "lucide-react";
+import { NotebookPen, Search, Trash2, Bot, User, X } from "lucide-react";
 import { useRepoContext } from "@/pages/RepoLayout";
-import {
-  useCreateMemory,
-  useDeleteMemory,
-  useMemories,
-  useSearchMemories,
-} from "@/lib/hooks";
+import { useCreateMemory, useDeleteMemory, useMemories, useSearchMemories } from "@/lib/hooks";
 import { apiErrorMessage } from "@/lib/api";
 import { useToast } from "@/components/toast";
-import { Badge, Button, Card, EmptyState, Input, Label, Loading, Textarea } from "@/components/ui";
+import { Badge, Button, EmptyState, Input, Label, Loading, Textarea } from "@/components/ui";
 import { MonoTag } from "@/components/common";
 import { relativeTime } from "@/lib/format";
 import type { Memory, MemoryHit } from "@/lib/types";
 
-function MemoryCard({
+/** One signed entry: who wrote it sits in the margin, the note to the right. */
+function MemoryEntry({
   mem,
   onDelete,
   deleting,
@@ -24,34 +20,51 @@ function MemoryCard({
   deleting: boolean;
 }) {
   const isAgent = mem.author_type === "agent";
+  const Who = isAgent ? Bot : User;
   return (
-    <Card className="p-4">
-      <div className="flex items-start justify-between gap-3">
+    <li className="grid gap-x-5 gap-y-2 border-b border-line py-4 last:border-b-0 sm:grid-cols-[7.5rem_1fr]">
+      <div className="flex items-center gap-2 text-xs text-ink-muted sm:flex-col sm:items-end sm:gap-1 sm:border-r sm:border-margin/70 sm:pr-5 sm:pt-0.5 sm:text-right">
+        <span className="inline-flex items-center gap-1 font-semibold text-ink-soft">
+          <Who className="h-3.5 w-3.5" aria-hidden />
+          {isAgent ? "agent" : "person"}
+        </span>
+        <span>via {mem.source}</span>
+        <span className="nums">{relativeTime(mem.created_at)}</span>
+      </div>
+      <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-semibold text-slate-100">{mem.title}</h3>
-            <Badge tone={isAgent ? "accent" : "brand"}>
-              {isAgent ? <Bot className="h-3 w-3" /> : <User className="h-3 w-3" />}
-              {mem.author_type} · {mem.source}
-            </Badge>
-            {"score" in mem && <Badge tone="slate">{Math.round(mem.score * 100)}% match</Badge>}
-          </div>
-          <p className="mt-2 whitespace-pre-wrap text-sm text-slate-400">{mem.body}</p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            {mem.tags.map((t) => (
-              <MonoTag key={t}>#{t}</MonoTag>
-            ))}
-            {mem.anchor_path && (
-              <span className="text-xs text-slate-500">anchored to {mem.anchor_path}</span>
+            <h3 className="font-semibold text-ink">{mem.title}</h3>
+            {"score" in mem && (
+              <Badge tone="slate" className="nums">
+                {Math.round(mem.score * 100)}% match
+              </Badge>
             )}
-            <span className="ml-auto text-xs text-slate-500">{relativeTime(mem.created_at)}</span>
           </div>
+          <p className="mt-1.5 max-w-[70ch] whitespace-pre-wrap text-sm leading-relaxed text-ink-soft">{mem.body}</p>
+          {(mem.tags.length > 0 || mem.anchor_path) && (
+            <div className="mt-2.5 flex flex-wrap items-center gap-2">
+              {mem.tags.map((t) => (
+                <MonoTag key={t}>#{t}</MonoTag>
+              ))}
+              {mem.anchor_path && (
+                <span className="break-all font-mono text-xs text-ink-muted">anchored to {mem.anchor_path}</span>
+              )}
+            </div>
+          )}
         </div>
-        <Button variant="danger" size="sm" loading={deleting} onClick={onDelete}>
-          <Trash2 className="h-4 w-4" />
+        <Button
+          variant="danger"
+          size="sm"
+          aria-label={`Delete memory "${mem.title}"`}
+          title="Delete memory"
+          loading={deleting}
+          onClick={onDelete}
+        >
+          {!deleting && <Trash2 className="h-4 w-4" />}
         </Button>
       </div>
-    </Card>
+    </li>
   );
 }
 
@@ -105,16 +118,20 @@ export default function Memories() {
   const shown = results ?? list.data ?? [];
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
-      <div className="space-y-4">
-        <form onSubmit={onSearch} className="flex gap-2">
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" />
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="min-w-0 space-y-4">
+        <form onSubmit={onSearch} className="flex flex-wrap gap-2" role="search">
+          <div className="relative min-w-[12rem] flex-1">
+            <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-ink-muted" aria-hidden />
+            <label htmlFor="mem-q" className="sr-only">
+              Search memories
+            </label>
             <Input
+              id="mem-q"
               className="pl-9"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Semantic search of memories…"
+              placeholder="Search memories by meaning"
             />
           </div>
           <Button type="submit" variant="secondary" loading={search.isPending}>
@@ -122,7 +139,6 @@ export default function Memories() {
           </Button>
           {results && (
             <Button
-              type="button"
               variant="ghost"
               onClick={() => {
                 setResults(null);
@@ -136,8 +152,8 @@ export default function Memories() {
         </form>
 
         {results && (
-          <p className="text-xs text-slate-500">
-            {results.length} result{results.length === 1 ? "" : "s"} for “{query}”, ranked by similarity
+          <p className="text-sm text-ink-muted">
+            {results.length} result{results.length === 1 ? "" : "s"} for “{query}”, closest first
           </p>
         )}
 
@@ -145,38 +161,41 @@ export default function Memories() {
         {!list.isLoading && shown.length === 0 && (
           <EmptyState
             icon={NotebookPen}
-            title={results ? "No matching memories" : "No memories yet"}
-            body="Memories are durable notes — decisions, gotchas, conventions. Agents write them over MCP; you add them here. They're recalled into grounded answers as a separate high-trust layer."
+            title={results ? "No memories match that search" : "No memories yet"}
+            body="Memories are durable notes: decisions, gotchas, conventions. Add one here or let an agent save one over MCP. Answers recall them as a separate, high-trust layer."
           />
         )}
 
-        <div className="space-y-3">
-          {shown.map((m) => (
-            <MemoryCard
-              key={m.id}
-              mem={m}
-              deleting={del.isPending && del.variables === m.id}
-              onDelete={async () => {
-                if (!confirm("Delete this memory?")) return;
-                try {
-                  await del.mutateAsync(m.id);
-                  setResults((r) => (r ? r.filter((x) => x.id !== m.id) : r));
-                  toast.success("Memory deleted");
-                } catch (err) {
-                  toast.error(apiErrorMessage(err));
-                }
-              }}
-            />
-          ))}
-        </div>
+        <h2 className="sr-only">{results ? "Search results" : "Saved memories"}</h2>
+        {shown.length > 0 && (
+          <ul className="rounded border border-line bg-paper-raised px-4 sm:px-5">
+            {shown.map((m) => (
+              <MemoryEntry
+                key={m.id}
+                mem={m}
+                deleting={del.isPending && del.variables === m.id}
+                onDelete={async () => {
+                  if (!confirm("Delete this memory?")) return;
+                  try {
+                    await del.mutateAsync(m.id);
+                    setResults((r) => (r ? r.filter((x) => x.id !== m.id) : r));
+                    toast.success("Memory deleted");
+                  } catch (err) {
+                    toast.error(apiErrorMessage(err));
+                  }
+                }}
+              />
+            ))}
+          </ul>
+        )}
       </div>
 
-      <aside>
-        <Card className="p-4">
-          <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-200">
-            <Plus className="h-4 w-4" /> New memory
-          </h3>
-          <form onSubmit={onCreate} className="space-y-3">
+      <aside aria-labelledby="new-memory-title">
+        <div className="rounded border border-line bg-paper-raised p-5 lg:sticky lg:top-6">
+          <h2 id="new-memory-title" className="semi-condensed text-base font-bold text-ink">
+            New memory
+          </h2>
+          <form onSubmit={onCreate} className="mt-4 space-y-3.5">
             <div>
               <Label htmlFor="m-title">Title</Label>
               <Input
@@ -188,24 +207,19 @@ export default function Memories() {
               />
             </div>
             <div>
-              <Label htmlFor="m-body">Body</Label>
+              <Label htmlFor="m-body">Note</Label>
               <Textarea
                 id="m-body"
                 required
                 rows={4}
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
-                placeholder="The durable note…"
+                placeholder="What should the next person, or agent, know?"
               />
             </div>
             <div>
-              <Label htmlFor="m-tags">Tags (comma-separated)</Label>
-              <Input
-                id="m-tags"
-                value={tags}
-                onChange={(e) => setTags(e.target.value)}
-                placeholder="design, gotcha"
-              />
+              <Label htmlFor="m-tags">Tags, comma-separated</Label>
+              <Input id="m-tags" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="design, gotcha" />
             </div>
             <div>
               <Label htmlFor="m-anchor">Anchor path (optional)</Label>
@@ -214,13 +228,14 @@ export default function Memories() {
                 value={anchor}
                 onChange={(e) => setAnchor(e.target.value)}
                 placeholder="src/app/module.py"
+                className="font-mono text-sm"
               />
             </div>
             <Button type="submit" className="w-full" loading={create.isPending}>
               Save memory
             </Button>
           </form>
-        </Card>
+        </div>
       </aside>
     </div>
   );
