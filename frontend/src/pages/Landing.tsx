@@ -106,11 +106,11 @@ export default function Landing() {
         </Link>
       </PadHeader>
 
-      <main className="relative mx-auto max-w-6xl pl-9 pr-5 sm:px-8 sm:pl-12 lg:pl-8">
+      <main className="relative mx-auto max-w-6xl pl-9 pr-5 sm:px-8 sm:pl-14 lg:pl-8">
         {/* The pad's red margin rule. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-0 top-0 left-4 w-px bg-margin/70 sm:left-6 lg:left-[calc(2rem+8.5rem+1rem)]"
+          className="pointer-events-none absolute bottom-0 top-0 left-5 w-px bg-margin/70 sm:left-8 lg:left-[calc(2rem+8.5rem+1rem)]"
         />
 
         <section className="pb-9 pt-8 sm:pt-10">

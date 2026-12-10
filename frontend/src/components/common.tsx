@@ -5,9 +5,10 @@ import { repoStatusTone } from "@/lib/format";
 import type { Repo } from "@/lib/types";
 
 export function RepoStatusBadge({ repo }: { repo: Repo }) {
-  // Stamp blue is reserved for verified citations, so a ready repo reads in pine.
+  // Stamp blue is reserved for verified citations: a ready repo is a filled pine
+  // tag, work in progress an outlined pine one.
   const mapped = repoStatusTone(repo.status);
-  const tone = mapped === "green" ? "brand" : mapped === "brand" ? "slate" : mapped;
+  const tone = mapped === "green" ? "solid" : mapped;
   const label =
     repo.status === "ready"
       ? "ready"

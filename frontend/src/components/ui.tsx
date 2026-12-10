@@ -138,7 +138,7 @@ export function Loading({ label = "Loading…", rows = 3 }: { label?: string; ro
 // red = failed/hallucinated (margin red), brand = in progress (pine),
 // accent = agent-authored, slate = neutral.
 
-type BadgeTone = "slate" | "green" | "amber" | "red" | "brand" | "accent";
+type BadgeTone = "slate" | "green" | "amber" | "red" | "brand" | "accent" | "solid";
 
 const badgeTones: Record<BadgeTone, string> = {
   slate: "border-line-strong bg-paper-sunk text-ink-soft",
@@ -147,6 +147,7 @@ const badgeTones: Record<BadgeTone, string> = {
   red: "border-margin/40 bg-margin-tint text-margin-ink",
   brand: "border-pine/35 bg-pine-tint text-pine-deep",
   accent: "border-ink/25 bg-paper-raised text-ink",
+  solid: "border-pine bg-pine text-paper-raised", // a finished state, filled like the header's primary cell
 };
 
 export function Badge({

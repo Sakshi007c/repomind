@@ -29,7 +29,7 @@ export default function IndexRepoForm({ id, className }: { id: string; className
           inputMode="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
-          placeholder="https://github.com/your-org/your-repo"
+          placeholder="https://github.com/org/repo"
           className="h-12 font-mono text-sm"
         />
         <Button type="submit" className="h-12 px-5">
