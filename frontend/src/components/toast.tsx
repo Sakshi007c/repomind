@@ -35,24 +35,31 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={api}>
       {children}
-      <div className="fixed bottom-4 right-4 z-50 flex w-80 flex-col gap-2">
+      <div
+        aria-live="polite"
+        className="fixed bottom-4 right-4 z-50 flex w-[min(22rem,calc(100vw-2rem))] flex-col gap-2"
+      >
         {toasts.map((t) => (
           <div
             key={t.id}
+            role={t.tone === "error" ? "alert" : "status"}
             className={cn(
-              "flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm shadow-lg",
-              t.tone === "success"
-                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
-                : "border-red-500/30 bg-red-500/10 text-red-200",
+              "flex items-start gap-2.5 rounded border bg-paper-raised px-3 py-2.5 text-sm text-ink shadow-[0_6px_18px_-6px_rgba(27,40,32,0.28)]",
+              t.tone === "success" ? "border-pine/40" : "border-margin/50",
             )}
           >
             {t.tone === "success" ? (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-pine" />
             ) : (
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-margin-ink" />
             )}
             <span className="flex-1">{t.message}</span>
-            <button onClick={() => dismiss(t.id)} className="text-slate-400 hover:text-slate-200">
+            <button
+              type="button"
+              onClick={() => dismiss(t.id)}
+              aria-label="Dismiss notification"
+              className="rounded text-ink-muted hover:text-ink"
+            >
               <X className="h-4 w-4" />
             </button>
           </div>

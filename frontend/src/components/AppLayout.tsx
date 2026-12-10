@@ -1,38 +1,39 @@
-import { Link, Outlet, useNavigate } from "react-router-dom";
-import { GitBranch, LogOut } from "lucide-react";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { LogOut } from "lucide-react";
 import { useAuth } from "@/lib/auth";
-import { Button } from "@/components/ui";
+import { HeaderCell, PadHeader, headerItem } from "@/components/PadHeader";
 
 export default function AppLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   return (
-    <div className="flex min-h-full flex-col">
-      <header className="border-b border-ink-800">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link to="/app" className="flex items-center gap-2 font-semibold tracking-tight">
-            <GitBranch className="h-5 w-5 text-brand-400" />
-            <span>RepoMind</span>
-          </Link>
-          <div className="flex items-center gap-4 text-sm">
-            <span className="hidden text-slate-400 sm:inline">{user?.email}</span>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                logout();
-                navigate("/login");
-              }}
-            >
-              <LogOut className="h-4 w-4" />
-              Sign out
-            </Button>
-          </div>
-        </div>
-      </header>
+    <div className="pad-grid flex min-h-full flex-col">
+      <PadHeader home="/app">
+        <NavLink to="/app" end className={({ isActive }) => headerItem({ active: isActive, hideOnMobile: true })}>
+          Repositories
+        </NavLink>
+        {user?.email && (
+          <HeaderCell hideOnMobile className="max-w-[16rem] font-normal text-ink-soft">
+            <span className="truncate">{user.email}</span>
+          </HeaderCell>
+        )}
+        <button
+          type="button"
+          onClick={() => {
+            logout();
+            navigate("/login");
+          }}
+          className={headerItem()}
+        >
+          <LogOut className="h-4 w-4" aria-hidden />
+          Sign out
+        </button>
+      </PadHeader>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">
+      <main className="relative mx-auto w-full max-w-6xl flex-1 py-8 pl-9 pr-5 sm:py-10 sm:pl-14 sm:pr-8">
+        {/* The pad's red margin rule, at the content's left edge. */}
+        <div aria-hidden className="pointer-events-none absolute bottom-0 top-0 left-5 w-px bg-margin/70 sm:left-8" />
         <Outlet />
       </main>
     </div>

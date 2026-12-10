@@ -5,14 +5,21 @@ import { repoStatusTone } from "@/lib/format";
 import type { Repo } from "@/lib/types";
 
 export function RepoStatusBadge({ repo }: { repo: Repo }) {
-  const tone = repoStatusTone(repo.status);
+  // Stamp blue is reserved for verified citations: a ready repo is a filled pine
+  // tag, work in progress an outlined pine one.
+  const mapped = repoStatusTone(repo.status);
+  const tone = mapped === "green" ? "solid" : mapped;
   const label =
     repo.status === "ready"
       ? "ready"
       : repo.status === "failed"
         ? "failed"
         : `${repo.status}${repo.progress ? ` ${repo.progress}%` : ""}`;
-  return <Badge tone={tone}>{label}</Badge>;
+  return (
+    <Badge tone={tone} className="nums">
+      {label}
+    </Badge>
+  );
 }
 
 export function CopyButton({
@@ -41,7 +48,7 @@ export function CopyButton({
       }}
     >
       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-      {copied ? "Copied" : label}
+      <span aria-live="polite">{copied ? "Copied" : label}</span>
     </Button>
   );
 }
@@ -50,11 +57,26 @@ export function MonoTag({ children, className }: { children: React.ReactNode; cl
   return (
     <code
       className={cn(
-        "rounded bg-ink-800 px-1.5 py-0.5 font-mono text-xs text-accent-400",
+        "rounded-sm border border-line bg-paper-sunk px-1.5 py-px font-mono text-xs text-ink-soft",
         className,
       )}
     >
       {children}
     </code>
+  );
+}
+
+/** The wordmark: set like the printed header of a computation pad. */
+export function Wordmark({ className, inverse }: { className?: string; inverse?: boolean }) {
+  return (
+    <span
+      className={cn(
+        "condensed inline-flex items-baseline gap-1.5 text-[22px] font-extrabold leading-none",
+        inverse ? "text-paper-raised" : "text-ink",
+        className,
+      )}
+    >
+      RepoMind
+    </span>
   );
 }
