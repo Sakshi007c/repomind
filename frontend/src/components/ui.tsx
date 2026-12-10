@@ -134,9 +134,9 @@ export function Loading({ label = "Loading…", rows = 3 }: { label?: string; ro
 }
 
 // --- Badge / tag ---
-// Tone keys are semantic: green = verified/ready (stamp blue), amber = caution,
+// Tone keys are semantic: green = verified (stamp blue, verified only), amber = caution,
 // red = failed/hallucinated (margin red), brand = in progress (pine),
-// accent = agent-authored, slate = neutral.
+// accent = agent-authored, slate = neutral, solid = a ready repo (filled pine).
 
 type BadgeTone = "slate" | "green" | "amber" | "red" | "brand" | "accent" | "solid";
 

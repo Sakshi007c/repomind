@@ -33,7 +33,7 @@ export default function AppLayout() {
 
       <main className="relative mx-auto w-full max-w-6xl flex-1 py-8 pl-9 pr-5 sm:py-10 sm:pl-14 sm:pr-8">
         {/* The pad's red margin rule, at the content's left edge. */}
-        <div aria-hidden className="pointer-events-none absolute bottom-0 top-0 left-5 w-px bg-margin/60 sm:left-8" />
+        <div aria-hidden className="pointer-events-none absolute bottom-0 top-0 left-5 w-px bg-margin/70 sm:left-8" />
         <Outlet />
       </main>
     </div>

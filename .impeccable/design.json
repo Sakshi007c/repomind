@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T09:46:16+00:00",
+  "title": "Design System: RepoMind",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Pad Sheet",
+        "canonical": "oklch(94.7% 0.018 131.9)",
+        "tonalRamp": [
+          "#080d06",
+          "#22271e",
+          "#3f443a",
+          "#5e6359",
+          "#7e857a",
+          "#a1a79c",
+          "#c5ccc0",
+          "#eaf1e5"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Leaf",
+        "canonical": "oklch(97.5% 0.009 128.6)",
+        "tonalRamp": [
+          "#0a0c08",
+          "#242622",
+          "#41433e",
+          "#60625d",
+          "#81837e",
+          "#a3a6a0",
+          "#c7cac4",
+          "#edf0ea"
+        ]
+      },
+      "paper-sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Well",
+        "canonical": "oklch(91.6% 0.025 132.1)",
+        "tonalRamp": [
+          "#090c07",
+          "#22271f",
+          "#3e443a",
+          "#5c6457",
+          "#7d8577",
+          "#a1a89b",
+          "#c5cbc1",
+          "#ecf0e8"
+        ]
+      },
+      "paper-field": {
+        "role": "neutral",
+        "displayName": "Field White",
+        "canonical": "oklch(98.9% 0.004 121.6)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#414240",
+          "#61625f",
+          "#828380",
+          "#a4a5a3",
+          "#c8c9c7",
+          "#eeefec"
+        ]
+      },
+      "grid-line": {
+        "role": "neutral",
+        "displayName": "Grid Green",
+        "canonical": "oklch(87.5% 0.032 135.0)",
+        "tonalRamp": [
+          "#090d07",
+          "#21271e",
+          "#3c4538",
+          "#5a6554",
+          "#7b8775",
+          "#9fa999",
+          "#c4ccc0",
+          "#eaf1e7"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(84.8% 0.037 135.0)",
+        "tonalRamp": [
+          "#080d06",
+          "#20281d",
+          "#3c4636",
+          "#596652",
+          "#7a8773",
+          "#9ea998",
+          "#c3cdbe",
+          "#eaf1e6"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Control Rule",
+        "canonical": "oklch(71.3% 0.055 136.5)",
+        "tonalRamp": [
+          "#070e04",
+          "#1d2918",
+          "#384731",
+          "#54684b",
+          "#748a6c",
+          "#99ac92",
+          "#bfcfb9",
+          "#e7f3e2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "canonical": "oklch(26.2% 0.023 157.3)",
+        "tonalRamp": [
+          "#080d09",
+          "#1f2722",
+          "#3a453e",
+          "#58655c",
+          "#78867d",
+          "#9ca9a1",
+          "#c2ccc5",
+          "#e9f1ec"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(37.4% 0.032 156.8)",
+        "tonalRamp": [
+          "#070d09",
+          "#1d2821",
+          "#38463d",
+          "#54665b",
+          "#75887b",
+          "#99aa9f",
+          "#c0cdc4",
+          "#e7f2eb"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(48.4% 0.030 153.8)",
+        "tonalRamp": [
+          "#070d09",
+          "#1e2821",
+          "#39463c",
+          "#55665a",
+          "#76877b",
+          "#9baa9e",
+          "#c1cdc4",
+          "#e8f1ea"
+        ]
+      },
+      "pine": {
+        "role": "primary",
+        "displayName": "Pad Pine",
+        "canonical": "oklch(41.1% 0.068 150.6)",
+        "tonalRamp": [
+          "#030f05",
+          "#152b1a",
+          "#2d4a33",
+          "#466b4f",
+          "#678d6f",
+          "#8eaf94",
+          "#b7d1bb",
+          "#e1f5e4"
+        ]
+      },
+      "pine-deep": {
+        "role": "primary",
+        "displayName": "Deep Pine",
+        "canonical": "oklch(34.3% 0.056 151.6)",
+        "tonalRamp": [
+          "#040e06",
+          "#182a1d",
+          "#314937",
+          "#4b6a53",
+          "#6c8c73",
+          "#92ad98",
+          "#bad0be",
+          "#e3f4e6"
+        ]
+      },
+      "pine-tint": {
+        "role": "primary",
+        "displayName": "Pine Wash",
+        "canonical": "oklch(89.8% 0.035 136.0)",
+        "tonalRamp": [
+          "#080d06",
+          "#20281d",
+          "#3c4537",
+          "#596653",
+          "#7a8774",
+          "#9ea999",
+          "#c3cdbf",
+          "#eaf1e7"
+        ]
+      },
+      "margin": {
+        "role": "secondary",
+        "displayName": "Margin Red",
+        "canonical": "oklch(55.5% 0.179 29.6)",
+        "tonalRamp": [
+          "#1e0100",
+          "#4b0503",
+          "#7b150d",
+          "#ab2c21",
+          "#d35343",
+          "#ee8171",
+          "#fcb5a9",
+          "#fee9e5"
+        ]
+      },
+      "margin-ink": {
+        "role": "secondary",
+        "displayName": "Margin Ink",
+        "canonical": "oklch(47.5% 0.154 29.8)",
+        "tonalRamp": [
+          "#1e0100",
+          "#490a05",
+          "#742118",
+          "#a2392c",
+          "#c95c4d",
+          "#e58779",
+          "#fdb4a8",
+          "#fee9e5"
+        ]
+      },
+      "margin-tint": {
+        "role": "secondary",
+        "displayName": "Margin Wash",
+        "canonical": "oklch(91.4% 0.030 33.1)",
+        "tonalRamp": [
+          "#100908",
+          "#2d221f",
+          "#4e3e3a",
+          "#705c57",
+          "#927d78",
+          "#b3a09c",
+          "#d5c5c2",
+          "#f7ebe9"
+        ]
+      },
+      "stamp": {
+        "role": "tertiary",
+        "displayName": "Stamp Blue",
+        "canonical": "oklch(43.3% 0.140 260.9)",
+        "tonalRamp": [
+          "#000825",
+          "#0a224e",
+          "#1e3f7a",
+          "#345fa9",
+          "#5481cf",
+          "#7ea5e8",
+          "#accafd",
+          "#e6efff"
+        ]
+      },
+      "stamp-tint": {
+        "role": "tertiary",
+        "displayName": "Stamp Wash",
+        "canonical": "oklch(91.7% 0.023 260.7)",
+        "tonalRamp": [
+          "#090b10",
+          "#21252c",
+          "#3d424b",
+          "#5b626d",
+          "#7b838f",
+          "#9fa5b0",
+          "#c4c9d2",
+          "#ebeff6"
+        ]
+      },
+      "caution": {
+        "role": "tertiary",
+        "displayName": "Caution Amber",
+        "canonical": "oklch(47.3% 0.100 74.9)",
+        "tonalRamp": [
+          "#130900",
+          "#352000",
+          "#593b05",
+          "#805919",
+          "#a37a3e",
+          "#c29e6e",
+          "#e1c49d",
+          "#feebd3"
+        ]
+      },
+      "caution-tint": {
+        "role": "tertiary",
+        "displayName": "Caution Wash",
+        "canonical": "oklch(92.1% 0.051 89.8)",
+        "tonalRamp": [
+          "#0f0b02",
+          "#2b2413",
+          "#4a412a",
+          "#6c6042",
+          "#8d8162",
+          "#afa48a",
+          "#d1c9b3",
+          "#f4eedd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing headline only; 2.75rem mobile, 3.75rem at sm, 4.25rem at lg; font-stretch 72%."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles and landing section heads; 3rem on landing sections at sm."
+      },
+      "title": {
+        "displayName": "Section Title",
+        "purpose": "In-app section titles on a hairline underline; font-stretch 86%."
+      },
+      "margin-mark": {
+        "displayName": "Margin Mark",
+        "purpose": "Q. and A. marks left of the margin rule, in pine."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "App prose; answers capped at 72ch."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "The sentence under the landing headline."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, header cells, tabs."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "Badges and witness stamps (700 on stamps)."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Paths, line ranges, code, tokens and commands only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-slip",
+        "value": "0 6px 18px -6px rgba(27,40,32,0.28)",
+        "purpose": "Toasts only, the one layer that floats over the sheet."
+      }
+    ],
+    "motion": [
+      {
+        "name": "stamp-land",
+        "value": "420ms cubic-bezier(0.16, 1, 0.3, 1) both; from scale(1.18) rotate(-4deg) opacity 0.35",
+        "purpose": "Witness stamps landing on the landing example, staggered 150/330/510ms, reduced-motion gated."
+      },
+      {
+        "name": "state-fade",
+        "value": "150ms colors",
+        "purpose": "Hover and focus colour changes on buttons, header cells, tabs and fields."
+      },
+      {
+        "name": "progress",
+        "value": "500ms ease-out width",
+        "purpose": "Indexing progress bar fill."
+      },
+      {
+        "name": "skeleton-stagger",
+        "value": "pulse, 120ms per-row delay",
+        "purpose": "Loading skeleton rows."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "surfaces": [
+      {
+        "name": "pad-grid",
+        "value": "background-color #e9f0e4; 20px SVG tile, 1px #cddbc6 stroke on top and left edges",
+        "purpose": "Background of every shell."
+      },
+      {
+        "name": "margin-rule",
+        "value": "1px vertical, margin red at 60-70% opacity; left 16px / 24px at sm; aligned to the 8.5rem margin column at lg on landing",
+        "purpose": "The single red rule per sheet."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pine action button; the one primary action per view.",
+      "html": "<button class=\"ds-btn-primary\">Index repo</button>",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-btn-primary{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms;border:none;background:var(--pine);color:var(--paper-raised);} .ds-btn-primary:hover,.ds-btn-primary:active{background:var(--pine-deep);} .ds-btn-primary:focus-visible{outline:2px solid #2d5537;outline-offset:2px;} .ds-btn-primary:disabled{background:rgba(45,85,55,.45);cursor:not-allowed;}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ruled button on raised leaf for secondary actions such as Copy.",
+      "html": "<button class=\"ds-btn-secondary\">Copy</button>",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-btn-secondary{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms;border:1px solid var(--line-strong);background:var(--paper-raised);color:var(--ink);} .ds-btn-secondary:hover{border-color:var(--ink-muted);background:var(--paper-field);} .ds-btn-secondary:focus-visible{outline:2px solid #2d5537;outline-offset:2px;}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Secondary shape in margin ink for destructive actions such as Revoke.",
+      "html": "<button class=\"ds-btn-danger\">Revoke</button>",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-btn-danger{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:4px;font-size:15px;font-weight:600;cursor:pointer;transition:background-color 150ms,border-color 150ms,color 150ms;border:1px solid var(--line-strong);background:var(--paper-raised);color:var(--margin-ink);} .ds-btn-danger:hover{border-color:var(--margin);background:var(--margin-tint);} .ds-btn-danger:focus-visible{outline:2px solid #2d5537;outline-offset:2px;}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Field-white input with a pine focus ring; URL fields set their value in mono.",
+      "html": "<label class=\"ds-label\" for=\"ds-url\">Public Git repository URL</label><input id=\"ds-url\" class=\"ds-input\" placeholder=\"https://github.com/your-org/your-repo\">",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-label{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;display:block;margin-bottom:6px;font-size:14px;font-weight:500;color:var(--ink-soft);} .ds-input{font-family:'JetBrains Mono Variable',ui-monospace,SFMono-Regular,Menlo,monospace;box-sizing:border-box;width:100%;height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--paper-field);color:var(--ink);font-size:14px;transition:border-color 150ms;} .ds-input::placeholder{color:var(--ink-muted);} .ds-input:hover{border-color:var(--ink-muted);} .ds-input:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 2px rgba(45,85,55,.25);}"
+    },
+    {
+      "name": "Printed Header Strip",
+      "kind": "nav",
+      "refersTo": "header-strip",
+      "description": "The pad's printed header: one ruled strip of field cells, primary action as the filled pine cell.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-strip\"><a class=\"ds-word\" href=\"#\">RepoMind</a><span class=\"ds-fill\"></span><a class=\"ds-cell ds-cell-active\" href=\"#\">Repositories</a><a class=\"ds-cell\" href=\"#\">How it works</a><a class=\"ds-cell ds-cell-primary\" href=\"#\">Sign in</a></div><div class=\"ds-rule2\"></div></header>",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-header{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;} .ds-strip{display:flex;align-items:stretch;height:48px;border:1px solid rgba(27,40,32,.6);border-radius:2px;background:var(--paper-raised);} .ds-word{display:flex;align-items:center;padding:0 16px;border-right:1px solid rgba(27,40,32,.6);font-stretch:72%;font-size:22px;font-weight:800;color:var(--pine);text-decoration:none;} .ds-word:hover{background:var(--paper-sunk);} .ds-fill{flex:1;} .ds-cell{display:flex;align-items:center;padding:0 16px;border-left:1px solid rgba(27,40,32,.6);font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;transition:background-color 150ms;} .ds-cell:hover{background:var(--paper-sunk);} .ds-cell:focus-visible{outline:2px solid #2d5537;outline-offset:2px;} .ds-cell-active{background:var(--pine-tint);} .ds-cell-primary{background:var(--pine);color:var(--paper-raised);} .ds-cell-primary:hover{background:var(--pine-deep);} .ds-rule2{margin-top:3px;height:1px;background:rgba(27,40,32,.3);}"
+    },
+    {
+      "name": "Citation Chips",
+      "kind": "chip",
+      "refersTo": "citation-chip-verified",
+      "description": "Inline mono file:line chips in the verification triad.",
+      "html": "<p class=\"ds-prose\">Intercepts the first subclass <span class=\"ds-cite ds-v\">six.py:L856-L866</span>, covered in tests <span class=\"ds-cite ds-u\">test_six.py:L780-L795</span>, used by <span class=\"ds-cite ds-h\">six.py:L1204-L1210</span>.</p>",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-prose{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:1.625;color:var(--ink);} .ds-cite{font-family:'JetBrains Mono Variable',ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 2px;padding:1px 4px;border:1px solid;border-radius:2px;font-size:.82em;white-space:nowrap;} .ds-v{border-color:rgba(31,76,156,.4);background:var(--stamp-tint);color:var(--stamp);} .ds-u{border-color:rgba(124,82,0,.4);background:var(--caution-tint);color:var(--caution);} .ds-h{border-color:rgba(198,58,44,.4);background:var(--margin-tint);color:var(--margin-ink);text-decoration:line-through;text-decoration-thickness:1px;}"
+    },
+    {
+      "name": "Witness Stamps",
+      "kind": "custom",
+      "refersTo": "witness-stamp-verified",
+      "description": "Margin-column stamps that witness each citation; land with the stamp animation.",
+      "html": "<div class=\"ds-stamps\"><span class=\"ds-stamp ds-sv\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>verified</span><span class=\"ds-stamp ds-sh\" style=\"animation-delay:180ms\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m14.5 9.5-5 5\"/><path d=\"m9.5 9.5 5 5\"/></svg>hallucinated</span></div>",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-stamps{display:flex;gap:12px;} .ds-stamp{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border:1.5px solid;border-radius:2px;background:var(--paper-raised);font-size:12px;font-weight:700;} .ds-sv{border-color:var(--stamp);color:var(--stamp);} .ds-sh{border-color:var(--margin);color:var(--margin-ink);} @media (prefers-reduced-motion:no-preference){.ds-stamp{animation:ds-stamp 420ms cubic-bezier(.16,1,.3,1) both;}} @keyframes ds-stamp{0%{transform:scale(1.18) rotate(-4deg);opacity:.35}100%{transform:scale(1) rotate(0);opacity:1}}"
+    },
+    {
+      "name": "Pad Entry (Answer)",
+      "kind": "card",
+      "refersTo": "pad-entry",
+      "description": "An answer as a pad page: A. mark left of a red margin rule, verified meter in the footer.",
+      "html": "<article class=\"ds-entry\"><div class=\"ds-row\"><div class=\"ds-mcol\"><span class=\"ds-mark\">A.</span></div><div class=\"ds-body\">It returns a throwaway base class whose metaclass intercepts the first subclass definition.</div></div><div class=\"ds-foot\"><div class=\"ds-meter\"><div class=\"ds-meter-fill\"></div></div><span>100% of 2 citations verified against source</span></div></article>",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-entry{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:var(--paper-raised);color:var(--ink);} .ds-row{display:grid;grid-template-columns:4rem 1fr;} .ds-mcol{border-right:1px solid rgba(198,58,44,.7);padding-top:16px;text-align:center;} .ds-mark{font-stretch:72%;font-size:24px;font-weight:800;color:var(--pine);} .ds-body{padding:20px 24px;font-size:15px;line-height:1.625;max-width:72ch;} .ds-foot{display:flex;align-items:center;gap:12px;padding:12px 24px;border-top:1px solid var(--line);background:var(--paper);font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums;} .ds-meter{width:128px;height:6px;border-radius:9999px;background:var(--paper-sunk);overflow:hidden;} .ds-meter-fill{width:100%;height:100%;background:var(--stamp);}"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-ready",
+      "description": "Repository status: ready in pine wash, in-progress neutral, failed in margin.",
+      "html": "<span class=\"ds-badge ds-ready\">ready</span> <span class=\"ds-badge ds-neutral\">parsing 42%</span> <span class=\"ds-badge ds-failed\">failed</span>",
+      "css": ":host{--paper:#e9f0e4;--paper-raised:#f5f8f2;--paper-sunk:#dde7d6;--paper-field:#fbfcf9;--line:#c3d3bb;--line-strong:#93ab89;--ink:#1b2820;--ink-soft:#33463a;--ink-muted:#526457;--pine:#2d5537;--pine-deep:#21412a;--pine-tint:#d3e3cc;--margin:#c63a2c;--margin-ink:#a12d21;--margin-tint:#f6dcd6;--stamp:#1f4c9c;--stamp-tint:#dbe4f3;--caution:#7c5200;--caution-tint:#f2e4bf;} .ds-badge{font-family:'Archivo Variable',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;padding:1px 6px;border:1px solid;border-radius:2px;font-size:12px;font-weight:600;line-height:20px;white-space:nowrap;font-variant-numeric:tabular-nums;} .ds-ready{border-color:rgba(45,85,55,.35);background:var(--pine-tint);color:var(--pine-deep);} .ds-neutral{border-color:var(--line-strong);background:var(--paper-sunk);color:var(--ink-soft);} .ds-failed{border-color:rgba(198,58,44,.4);background:var(--margin-tint);color:var(--margin-ink);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Computation Pad",
+    "overview": "Every screen is a sheet torn from a green engineering computation pad. Pale pad-green paper carries a faint 5 mm grid; graphite-green ink does the writing; a single red margin rule runs down the left of the content; and the header is a printed strip of ruled field cells, the way a pad prints its Name / Date / Project boxes. The answer to a question is an entry on that pad: a condensed \"A.\" sits left of the margin rule, the prose sits right of it, and every citation is witnessed in the margin column by a small rubber stamp that says whether the reference was checked against the source.\n\nThe world is dense, ruled and quiet. Structure comes from 1 px rules and the grid, not from shadows, gradients or glows. Colour is functional bookkeeping: pine is the pad's printed green and the house's action colour; margin red is the rule and the language of failure; stamp blue appears only where a citation has been verified, so blue on screen always means \"checked\". Typography is one variable family, Archivo, stretched narrow and heavy for printed headings and left at normal width for writing; JetBrains Mono appears only where the text is literally code, a path, a line range or a token.\n\nRejected outright: the dark navy SaaS hero with a centred headline over three icon cards.",
+    "keyCharacteristics": [
+      "Pale pad-green paper with a 20 px (5 mm) SVG grid behind every shell (landing, auth, app).",
+      "One red margin rule at the content's left edge; marginal marks (Q., A., step terms, witness stamps) live left of it.",
+      "A printed header strip of ruled field cells, never a floating nav bar.",
+      "Archivo at 72% width and weight 800 for headings; Archivo at normal width for everything else; mono only for code-shaped text.",
+      "4 px corners, 1 px rules, flat surfaces at rest.",
+      "Verification is colour-coded by a fixed triad: stamp blue verified, caution amber unverified, margin red hallucinated."
+    ],
+    "rules": [
+      {
+        "name": "The Stamp Means Checked Rule",
+        "body": "Stamp blue is reserved for verified citations. A ready repository reads in pine, links read in pine or ink, and no decorative element is ever blue. If blue appears, a reference was checked against source.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Witnesses Rule",
+        "body": "Citation state always uses the same triad in the same order of trust: stamp blue verified, caution amber unverified, margin red hallucinated (with strike-through). Never swap a hue between these states.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Margin Rule",
+        "body": "There is one red vertical rule per sheet. Red elsewhere means failure.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Header Rule",
+        "body": "Headings are set condensed (`font-stretch` 72% or 86%) and heavy. Never set a heading at normal width, and never set body prose condensed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Instrument Rule",
+        "body": "JetBrains Mono is for paths, line ranges, code, tokens and commands only. Prose, labels and numbers stay in Archivo; numbers in metadata use tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Left-Of-The-Rule Rule",
+        "body": "Only marks live left of the margin rule: Q./A., step terms, witness stamps. Never put prose, buttons or images there.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "Resting surfaces are flat: no shadows, no gradients, no glows. If it is on the page, a rule or a tone separates it; only what floats over the page casts a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every shell on the pad grid (20px tile, grid-green stroke) with one red margin rule at the content's left edge.",
+      "**Do** keep stamp blue for verified citations only; ready repositories use the pine wash badge.",
+      "**Do** show citation state with the full triad (stamp, caution, margin with strike-through) wherever a citation appears.",
+      "**Do** set headings in Archivo at 72% width and weight 800 (section titles at 86% and 700).",
+      "**Do** use 1px rules and surface tone to separate content, with 4px corners on panels and controls and 2px on chips and stamps.",
+      "**Do** build navigation as field cells inside the printed header strip, with the primary action as the filled pine cell.",
+      "**Do** gate decorative motion (the stamp landing) behind reduced-motion preferences; state transitions stay at 150ms colour fades."
+    ],
+    "donts": [
+      "**Don't** use stamp blue for links, ready states, info notices or decoration.",
+      "**Don't** add gradients, glows, or shadows to resting surfaces; only toasts float.",
+      "**Don't** nest a panel inside another panel.",
+      "**Don't** set prose, labels or numbers in JetBrains Mono.",
+      "**Don't** place anything but marks (Q./A., step terms, witness stamps) left of the margin rule.",
+      "**Don't** add captions, kickers or eyebrows above headings or header cells.",
+      "**Don't** draw a second red vertical rule on a sheet; red elsewhere means failure."
+    ]
+  }
+}

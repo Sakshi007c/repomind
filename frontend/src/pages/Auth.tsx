@@ -46,7 +46,7 @@ export default function Auth() {
       </PadHeader>
 
       <main className="flex flex-1 items-start justify-center px-5 py-14 sm:py-20">
-        <div className="w-full max-w-[26rem] rounded border border-line bg-paper-raised px-7 py-8 shadow-[0_10px_30px_-18px_rgba(27,40,32,0.35)]">
+        <div className="w-full max-w-[26rem] rounded border border-line bg-paper-raised px-7 py-8">
           <h1 className="condensed text-4xl font-extrabold leading-none text-ink">
             {isLogin ? "Sign in" : "Create an account"}
           </h1>
