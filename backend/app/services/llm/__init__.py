@@ -1,4 +1,4 @@
-"""Pluggable answer-synthesis providers (local stub / Anthropic Claude)."""
+"""Pluggable answer-synthesis providers (local stub / Anthropic Claude / OpenAI GPT)."""
 
 from __future__ import annotations
 
@@ -17,6 +17,10 @@ def get_llm() -> LLMClient:
         from app.services.llm.anthropic_client import AnthropicLLM
 
         return AnthropicLLM()
+    if settings.llm_provider == "openai":
+        from app.services.llm.openai_client import OpenAILLM
+
+        return OpenAILLM()
     raise ValueError(f"Unknown LLM_PROVIDER: {settings.llm_provider}")
 
 
